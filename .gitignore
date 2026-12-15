@@ -1,0 +1,4 @@
+__pycache__/
+*.log
+kod/07_sayfa.py
+kod/09_gelen.py

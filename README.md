@@ -3,6 +3,17 @@
 TÜİK'in il düzeyinde yayımladığı on göstergeyle 81 ilin kümelenmesi ve mekânsal öbeklenmenin Moran's I ve LISA ile ölçülmesi.
 Site sayfası: https://ozgurnurettinozturk.com/turkiye-cografi-veri-analizi
 
+<!-- ozet -->
+## Özet
+
+| | |
+|---|---|
+| **Sorun** | Türkiye'yi tek bir ortalamayla anlatmak zor: İstanbul'da kişi başına GSYH Şanlıurfa'nın 4,3 katı. Hangi iller birbirine benziyor ve bu benzerlik haritada öbekleniyor mu? |
+| **Yaklaşım** | TÜİK'in 2025 il verisinden on göstergeyi programla çektim, illeri K-means ile kümeledim ve öbeklenmeyi Moran's I ile yerel LISA testleriyle ölçtüm. |
+| **Bulgu** | 81 il beş ekonomik-demografik profile ayrılıyor ve profiller haritada rastgele dağılmıyor: bütün göstergelerde Moran's I anlamlı. Gelirde batıda 12 illik bir sıcak kuşak, doğuda 14 illik kesintisiz bir soğuk blok var. |
+| **Önerilen aksiyon** | Bölgesel politikada iller tek tek değil komşularıyla birlikte ele alınmalı: destek programları il sınırına değil, doğudaki soğuk blok gibi bölgesel öbeklere göre tasarlanmalı. |
+<!-- /ozet -->
+
 ## Rapor ne yapıyor?
 
 - TÜİK Veri Portalı'nın açık veri tarayıcısından on tabloyu programla indirir (JSON-stat) ve 81 il × 13 sütunluk tek tabloya indirir.

@@ -54,13 +54,14 @@ def govde(dil):
 <h2 id="lisa">Sıcak ve soğuk noktalar</h2>
 <p>Moran's I tek bir sayı verir; yerel Moran (LISA) her il için ayrı test yapar. Kişi başına GSYH'de <strong>{LK["YY"]} il yüksek–yüksek</strong> (kendisi ve komşuları zengin), <strong>{LK["DD"]} il düşük–düşük</strong> öbeğinde; {LK["ns"]} ilde anlamlı bir yerel öbek yok.</p>
 {fig("Kişi başına GSYH: yerel öbekler (LISA, p &lt; 0,05)", g["lisa"])}
-<p>Yüksek–yüksek öbek Marmara'dan İç Anadolu'ya uzanan kuşak: {", ".join(YY)}. Düşük–düşük öbek doğu ve güneydoğuda kesintisiz bir blok: {", ".join(DD)}. Doğurganlıkta tablo daha sert: {LT["YY"]} ilin yüksek–yüksek öbeği var, düşük–düşük öbek hiç yok. Düşük doğurganlık ülkenin geri kalanında o kadar yaygın ki ayrı bir öbek olarak görünmüyor.</p>
+<p>Yüksek–yüksek öbek Marmara'dan İç Anadolu'ya uzanan kuşak: {", ".join(YY)}. Düşük–düşük öbek doğu ve güneydoğuda kesintisiz bir blok: {", ".join(DD)}. Konya sınırda bir üye: kendi geliri log ölçekte ortalamanın hemen üstünde, öbeğe asıl zengin komşuları sayesinde giriyor; ham değerle hesaplanınca “kendisi düşük, komşuları yüksek” grubuna geçiyor. Doğurganlıkta {LT["YY"]} ilin yüksek–yüksek öbeği var. Bu testte düşük–düşük öbek çıkmıyor; ancak GeoDa ve PySAL'ın varsayılan tek yönlü testinde Karadeniz'den İç Anadolu'nun kuzeyine uzanan 15 illik bir düşük–düşük kuşak beliriyor: Zonguldak, Bartın, Karabük, Kastamonu, Çankırı, Çorum, Bolu, Yozgat, Kırıkkale, Trabzon, Ordu, Tekirdağ, Balıkesir, Manisa, Afyonkarahisar. Doğudaki yüksek doğurganlık öbeği iki testte de aynı.</p>
 {fig("Doğurganlık: yerel öbekler (LISA, p &lt; 0,05)", g["lisa_tdh"])}
 <h2 id="sinirlar">Sınırlar</h2>
 <ul>
 <li><strong>Yıllar aynı değil.</strong> Göstergeler 2025'e ait; beşeri kalkınma endeksi 2022. Kümeleme yalnızca 2025 göstergeleriyle yapıldı.</li>
 <li><strong>Kişi başına GSYH cari fiyatlarla.</strong> İller arası fiyat farkı düzeltilmedi.</li>
 <li><strong>Komşuluk sınırla tanımlı.</strong> Deniz aşırı bağlantılar (İstanbul–Yalova gibi) sayılmadı; Kilis'in tek komşusu Gaziantep.</li>
+<li><strong>LISA testi temkinli.</strong> İki yönlü permütasyon testi (9.999 permütasyon) kullanıldı, çoklu karşılaştırma düzeltmesi yapılmadı. Yaygın yazılımların tek yönlü testinde öbekler büyüyor: kişi başına GSYH'de 15 yüksek–yüksek ve 16 düşük–düşük il, doğurganlıkta ayrıca 15 illik bir düşük–düşük kuşak.</li>
 <li><strong>Küme sayısı bir tercih.</strong> İstatistik en net ayrımı iki kümede veriyor; beş küme yorum için seçildi ve kararlılığı raporlandı.</li>
 </ul>
 <h2 id="sonuc">Sonuç</h2>
@@ -101,13 +102,14 @@ def govde(dil):
 <h2 id="en-lisa">Hot spots and cold spots</h2>
 <p>Moran's I gives one number; local Moran (LISA) tests each province. For GDP per capita, <strong>{LK["YY"]} provinces are high–high</strong> (rich and surrounded by rich neighbours) and <strong>{LK["DD"]} are low–low</strong>; {LK["ns"]} show no significant local cluster.</p>
 {fig("GDP per capita: local clusters (LISA, p &lt; 0.05)", g["lisa"])}
-<p>The high–high cluster is a belt running from Marmara into Central Anatolia: {", ".join(YY)}. The low–low cluster is an unbroken block in the east and south-east: {", ".join(DD)}. Fertility is starker: {LT["YY"]} provinces form a high–high cluster and there is no low–low cluster at all; low fertility is so widespread in the rest of the country that it does not show up as a separate cluster.</p>
+<p>The high–high cluster is a belt running from Marmara into Central Anatolia: {", ".join(YY)}. The low–low cluster is an unbroken block in the east and south-east: {", ".join(DD)}. Konya is a borderline member: its own income is just above the mean on the log scale, and it gets into the cluster mainly through its rich neighbours; on raw values it moves to the “low itself, high neighbours” group. For fertility, {LT["YY"]} provinces form a high–high cluster. This test finds no low–low cluster, but the default one-sided test in GeoDa and PySAL shows a 15-province low–low belt from the Black Sea into northern Central Anatolia: Zonguldak, Bartın, Karabük, Kastamonu, Çankırı, Çorum, Bolu, Yozgat, Kırıkkale, Trabzon, Ordu, Tekirdağ, Balıkesir, Manisa, Afyonkarahisar. The high-fertility cluster in the east is the same under both tests.</p>
 {fig("Fertility: local clusters (LISA, p &lt; 0.05)", g["lisa_tdh"])}
 <h2 id="en-limits">Limits</h2>
 <ul>
 <li><strong>Years differ.</strong> Indicators refer to 2025; the human development index to 2022. Clustering uses only the 2025 indicators.</li>
 <li><strong>GDP per capita is at current prices.</strong> Price-level differences between provinces are not adjusted.</li>
 <li><strong>Neighbourhood is defined by land borders.</strong> Links across the sea (İstanbul–Yalova) are ignored; Kilis has only one neighbour, Gaziantep.</li>
+<li><strong>The LISA test is conservative.</strong> A two-sided permutation test (9,999 permutations) was used, with no multiple-comparison correction. The one-sided test in common software gives larger clusters: 15 high–high and 16 low–low provinces for GDP per capita, plus a 15-province low–low belt for fertility.</li>
 <li><strong>The number of clusters is a choice.</strong> Statistically the cleanest split is two; five was chosen for interpretation and its stability is reported.</li>
 </ul>
 <h2 id="en-conclusion">Conclusion</h2>
